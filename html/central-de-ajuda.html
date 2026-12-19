@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="/css/header-media.css">
+    <link rel="stylesheet" href="/css/central-de-ajuda.css">
+    <script defer src="/javaScript/data.js"></script>
+    <script defer src="/javaScript/header.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700;1,800&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet">
+    <title>FAQ</title>
+</head>
+
+<body>
+    <header>
+        <div class="nav">
+            <div class="row-top">
+                <a class="logo" href="/html/index.html">TechShield</a>
+                <div class="search">
+                    <div>
+                        <input id="search" type="text" placeholder="search"></input>
+                        <button id="btn-click" title="icon" onclick="toggleBack()"></button>
+                    </div>
+                    <div id="results"></div>
+                </div>
+                <div class="perfil">
+                    <div class="login-user">
+                        <div class="icon-user"></div>
+                        <a class="login" href="/html/login.html">Login</a>
+                    </div>
+                    <a class="sing" href="/html/sing-in.html">sing up</a>
+                    <div class="carrinho">
+                        <img id="shopping-cart" src="/img/shopping-cart-1.png" alt="shopping-cart-icon"
+                            onmouseover="changeImage()" onmouseout="resetImage()" onclick="abrirCarrinho()">
+                        <span class="carrinho-quantidade"></span>
+                    </div>
+                    <aside id="abaCarrinho" class="aba-carrinho">
+                        <div class="aba-carrinho-title">
+                            <h2>Shopping Cart</h2>
+                            <span class="carrinho-quantidade-tab">0</span>
+                        </div>
+                        <ul class="list-card">
+                            <!-- <li class="product-card">
+                                <img src="/img/promocoes/Light-Phantom-JP-5g-256-GB.jpg" alt="">
+                                <div class="product-card-info">
+                                    <h4 class="product-card-name">Samsung Galaxy M11 64GB</h4>
+                                    <span class="product-card-price">$ 799</span>
+                                    <div class="product-card-quantidade">
+                                        <button>-</button>
+                                        <span>0</span>
+                                        <button>+</button>
+                                    </div>
+                                </div>
+                            </li> -->
+                            <!-- <li class="product-card">
+                                <img src="/img/promocoes/Light-Phantom-JP-5g-256-GB.jpg" alt="">
+                                <div class="product-card-info">
+                                    <h4 class="product-card-name">Samsung Galaxy M11 64GB</h4>
+                                    <span class="product-card-price">$ 799</span>
+                                    <div class="product-card-quantidade">
+                                        <button>-</button>
+                                        <span>0</span>
+                                        <button>+</button>
+                                    </div>
+                                </div>
+                            </li> -->
+                            <!-- <li class="product-card">
+                                <img src="/img/promocoes/Light-Phantom-JP-5g-256-GB.jpg" alt="">
+                                <div class="product-card-info">
+                                    <h4 class="product-card-name">Samsung Galaxy M11 64GB</h4>
+                                    <span class="product-card-price">$ 799</span>
+                                    <div class="product-card-quantidade">
+                                        <button>-</button>
+                                        <span>0</span>
+                                        <button>+</button>
+                                    </div>
+                                </div>
+                            </li> -->
+                            <!-- <li class="product-card">
+                                <img src="/img/promocoes/Light-Phantom-JP-5g-256-GB.jpg" alt="">
+                                <div class="product-card-info">
+                                    <h4 class="product-card-name">Samsung Galaxy M11 64GB</h4>
+                                    <span class="product-card-price">$ 799</span>
+                                    <div class="product-card-quantidade">
+                                        <button>-</button>
+                                        <span>0</span>
+                                        <button>+</button>
+                                    </div>
+                                </div>
+                            </li> -->
+                        </ul>
+                        <div class="check-out">
+                            <button type="button" title="back" class="close-shopping"><img src="/img/left-arrow.png"
+                                    alt="" onclick="fecharCarrinho()"></button>
+                            <h3>Total Price</h3>
+                            <p class="price price-color">0</p>
+                            <button class="shopping-register">register</button>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+            <div class="row">
+                <p class="opitions" id="all" >Loja</p>
+                <p  class="opitions" id="Computadores">Computers</p>
+                <p class="opitions" id="tablets">Tablets</p>
+                <p class="opitions" id="Drones-e-cameras">Drones and cameras</p>
+                <p class="opitions" id="Headphones">Headphones</p>
+                <p  class="opitions" id="Alto-falantes">Speakers</p>
+                <p  class="opitions" id="Mobile">Mobile</p>
+                <p class="opitions" id="TV-e-home-theater">TV and home theater</p>
+                <p  class="opitions" id="Tecnologia-vestivel">Wearable
+                    technology</p>
+                <p  class="opitions" id="Mobile">Cell phones</p>
+                <p  class="opitions" id="deals">Promotions</p>
+            </div>
+        </div>
+    </header>
+    <div id="fundoEscuro" class="fundo-escuro" onclick="fecharCarrinho()"></div>
+    <main>
+        <section class="faq-section">
+            <div>
+                <h1>TechShield Support</h1>
+            </div>
+            <div>
+                <h2 id="faq-title">FAQ - Frequently Asked Questions</h2>
+                
+                <article class="faq">
+                    <details>
+                        <summary id="how-to-buy">How do I purchase a product on your website and is it secure?
+                            <ion-icon name="add-outline"></ion-icon>
+                            <ion-icon name="remove-outline"></ion-icon>
+                        </summary>
+                        <p>Buying from our website is easy and secure. First, use the search bar at the top of our homepage to look for a specific product or browse through our various product categories. When you find a product you're interested in, click on it to view more details. If you decide to purchase it, click the "Add to Cart" button. You can continue shopping and add more items to your cart, or you can click on the cart icon in the top right corner of the page to review the contents of your cart. When you're ready to proceed with the purchase, click "Checkout". You will be prompted to provide your shipping information and choose a payment method. We accept most major credit cards, including Visa, MasterCard, and American Express, as well as PayPal. After confirming your order, you will receive a confirmation email. As for security, we take the protection of your data very seriously. All transactions are encrypted using SSL technology, which is the industry standard for secure online transactions. We never store your credit card details on our servers.</p>
+
+                    </details>
+
+                </article>
+                <article class="faq">
+                    <details>
+                        <summary id="entrega-devolucoes">How does shipping and delivery of the products work?
+                            <ion-icon name="add-outline"></ion-icon>
+                            <ion-icon name="remove-outline"></ion-icon>
+                        </summary>
+                        <p>We strive to ship your order as quickly as possible. After your order is confirmed, the processing time typically takes 1 to 3 business days. Once shipped, the delivery time depends on the shipping method chosen during checkout and your delivery location. We offer various shipping options, ranging from standard delivery to express options. Shipping costs will be calculated and displayed during checkout. For orders above a certain value, we also offer free shipping. To track your order, you can use the tracking number provided in the shipping confirmation email. Please note that it may take a few days for the tracking information to be updated. If you have any questions about shipping or the delivery of your order, please don't hesitate to contact us.</p>
+                    </details>
+
+                </article>
+                <article class="faq">
+                    <details>
+                        <summary>How do returns and refunds work?
+                            <ion-icon name="add-outline"></ion-icon>
+                            <ion-icon name="remove-outline"></ion-icon>
+                        </summary>
+                        <p>We strive to ensure that you are completely satisfied with your purchase. However, if for any reason you are not satisfied, you may return the item to us within 30 days of delivery for a full refund. To initiate a return, please contact us through our customer service. We will provide detailed instructions on how to return the item. Please note that the item must be returned in its original condition, including all packaging and accessories. Once we receive the returned item and confirm its condition, we will process your refund. The refund will be made using the same payment method you used in the original purchase and may take a few days to reflect in your account. If you have any questions or concerns about returns and refunds, please don't hesitate to contact us.</p>
+                    </details>
+                </article>
+                <article class="faq">
+                    <details>
+                        <summary id="terms">What are the main policies of the company?
+                            <ion-icon name="add-outline"></ion-icon>
+                            <ion-icon name="remove-outline"></ion-icon>
+                        </summary>
+                        <p>We value our customers and have several policies in place to ensure that your shopping experience with us is positive. These include our Privacy Policy, which describes how we collect, use, and protect your personal information; our Returns Policy, which allows you to return items within 30 days of delivery for a full refund; and our Shipping Policy, which details our shipping options and delivery times. Additionally, we have a GDPR Compliance Policy for customers in the European Union, and a Security Policy to ensure the protection of your credit card details and other sensitive information. All of our policies are available for review on our website. If you have any questions or concerns about any of our policies, please don't hesitate to contact us.</p>
+                    </details>
+                </article>
+                <article class="faq">
+                    <details>
+                        <summary>How can I contact Customer Support?
+                            <ion-icon name="add-outline"></ion-icon>
+                            <ion-icon name="remove-outline"></ion-icon>
+                        </summary>
+                        <p>We are committed to providing excellent customer support. If you have any questions, issues, or requests, there are several ways to get in touch with us. You can email us anytime at support@techshield.com. Additionally, we have a live chat on our website that is available during business hours. If you prefer to speak with one of our customer service representatives, you can give us a call at (12) 3465-9048. Our phone support hours are Monday to Friday, 9:00 AM to 6:00 PM. Furthermore, we have a Frequently Asked Questions (FAQ) section on our website where you can find answers to common questions. Whatever the issue, we are here to help and strive to respond to all inquiries as quickly as possible.</p>
+                    </details>
+                </article>
+                <article class="faq">
+                    <details>
+                        <summary>How can I manage my user account?
+                            <ion-icon name="add-outline"></ion-icon>
+                            <ion-icon name="remove-outline"></ion-icon>
+                        </summary>
+                        <p>Managing your user account with us is simple. After logging into our website using your email and password, you will have access to your personal user area. There, you can view and update your personal information, change your password and contact preferences, check the status of your recent orders, and view your order history. If you forgot your password, click on the "Forgot your password?" link on the login page and follow the instructions to reset it. If you wish to delete your account, please contact our customer support for assistance. Please note that deleting your account will remove all account details and order history from our systems. If you have any issues or questions regarding your user account, please don't hesitate to contact us.</p>
+                    </details>
+                </article>
+                <article class="faq">
+                    <details>
+                        <summary>How can I find information about your products and services?
+                            <ion-icon name="add-outline"></ion-icon>
+                            <ion-icon name="remove-outline"></ion-icon>
+                        </summary>
+                        <p>We offer a wide range of products and services, and all relevant information can be found directly on our website. Each product on our site has its own dedicated page, which includes details such as description, specifications, images, price, and availability information. If you are looking for a specific product, you can use the search function on our website to quickly locate it. Additionally, we categorize our products and services to make navigation easier. If you have any questions about a specific product or service, or if you need assistance in choosing the right product for your needs, please don't hesitate to contact our customer support. We are always here to help and provide all the information you need to make an informed purchase.</p>
+                    </details>
+                </article>
+                <article class="faq">
+                    <details>
+                        <summary>How do coupons and discounts work?
+                            <ion-icon name="add-outline"></ion-icon>
+                            <ion-icon name="remove-outline"></ion-icon>
+                        </summary>
+                        <p>Periodically, we offer special coupons and discounts to our customers. These may include percentage discounts, cash discounts, or free shipping. To use a coupon, you need to enter the coupon code in the appropriate field during checkout. The discount will be applied automatically to your shopping cart. Please note that only one coupon can be used per order and each coupon has an expiration date, after which it cannot be used. Additionally, some coupons may have specific conditions, such as a minimum purchase value or being valid only for certain products or categories. All conditions and restrictions will be clearly indicated with the coupon. If you encounter any issues while using a coupon or if you have any questions about our discount offers, please don't hesitate to contact us.</p>
+                    </details>
+                </article>
+                <article class="faq">
+                    <details>
+                        <summary id="seguranca">How is my information protected?
+                            <ion-icon name="add-outline"></ion-icon>
+                            <ion-icon name="remove-outline"></ion-icon>
+                        </summary>
+                        <p>The security of your information is extremely important to us. We employ various measures to protect the security of your personal information both online and offline. Online, we utilize SSL (Secure Socket Layer) encryption on all web pages where personal information is required. This security protocol encrypts the information you send through our website to ensure that your transaction is secure. Offline, we implement multiple security measures in our physical data centers to safeguard against the loss, misuse, or alteration of your information. Additionally, we limit access to personal information to employees who need it to perform their job functions. They are required to uphold the confidentiality of such information and face disciplinary penalties, including termination, if they fail to do so. If you have any questions or concerns about security, please don't hesitate to contact us.</p>
+                    </details>
+                </article>
+                <article class="faq">
+                    <details>
+                        <summary>How can I leave feedback or review a product?
+                            <ion-icon name="add-outline"></ion-icon>
+                            <ion-icon name="remove-outline"></ion-icon>
+                        </summary>
+                        <p>Your feedback is extremely important to us and to other customers. To leave a review or feedback on a product, visit the product page and click on the "Write a Review" link. You will be prompted to rate the product on a scale of 1 to 5 stars and provide a comment. Your comment can include details about the product's quality, performance, and whether it met your expectations. Please avoid including personal information in your review. All reviews go through a moderation process to ensure they adhere to our review guidelines. If you encounter any issues while leaving a review or if you have any feedback about your shopping experience, please don't hesitate to contact us.</p>
+                    </details>
+                </article>
+            </div>
+
+
+        </section>
+        <!-- ionicons v7.1.0 -->
+        <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+        <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+
+
+    </main>
+    <footer>
+        <div class="suport">
+            <div class="overlay-suport">
+                <div class="overlay-suport-texto">
+                    <h2>Have questions? Contact our Help Center</h2>
+                    <p>I'm a paragraph. Click here to add and edit your text. Share your story.</p>
+                    <a href="/html/central-de-ajuda.html"><button>Support Center</button></a>
+                </div>
+            </div>
+            <div class="overlay-suport-bg"></div>
+        </div>
+        <div class="sobre-nos">
+            <div class="coluna" id="coluna-1">
+                <h2>Address</h2>
+                <p>230 Calle Federico Costa
+                    Hato Rey
+                </p>
+                <p>San Juan, PR 00918</p>
+                <p>info@TechShield.com</p>
+                <p>Phone: (11) 3456-7890</p>
+            </div>
+            <div class="coluna" id="coluna-2">
+                <h2>Store</h2>
+                <a href="/html/loja.html">
+                    <p>Products</p>
+                </a>
+                <a href="/html/computadores.html">
+                    <p>Computers</p>
+                </a>
+                <a href="/html/tablets.html">
+                    <p>tablets</p>
+                </a>
+                <a href="/html/drones-e-cameras.html">
+                    <p>Drones and cameras</p>
+                </a>
+                <a href="/html/audio.html">
+                    <p>Headphones</p>
+                </a>
+                <a href="/html/mobile.html">
+                    <p>Mobile</p>
+                </a>
+                <a href="/html/tv-e-home-theater.html">
+                    <p>TV and home theater</p>
+                </a>
+                <a href="/html/tecnologia-vestivel.html">
+                    <p>Wearable technology</p>
+                </a>
+                <a href="/html/promocoes.html">
+                    <p>Sale</p>
+                </a>
+            </div>
+            <div class="coluna" id="coluna-3">
+                <h2>Support</h2>
+                <p><a href="/html/contato.html">Contact</a></p>
+                <p><a href="/html/central-de-ajuda.html">Support Center</a></p>
+                <p><a href="/html/sobre.html#store-title">About us</a> </p>
+                <p><a href="/html/sobre.html#section-form"> Careers</a></p>
+            </div>
+            <div class="coluna" id="coluna-4">
+                <h2>Política</h2>
+                <p><a href="/html/central-de-ajuda.html#entrega-devolucoes">Delivery and returns</a></p>
+                <p><a href="/html/central-de-ajuda.html#terms">Terms and conditions</a></p>
+                <p><a href="/html/central-de-ajuda.html#how-to-buy">Payment methods </a></p>
+                <p><a href="/html/central-de-ajuda.html#seguranca">Security</a></p>
+                <p><a href="/html/central-de-ajuda.html#faq-title">FAQ</a></p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

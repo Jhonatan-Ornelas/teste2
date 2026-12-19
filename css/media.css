@@ -1,0 +1,326 @@
+@media screen and (max-width:1850px) {
+   /* mais vendidos ///////////////////////////////////////////////////////// */
+    .itens {
+        justify-content: start;
+    }
+    .itens-2 {
+        justify-content: start;
+    }
+}
+
+
+
+
+
+
+
+@media screen and (max-width:1200px) {
+
+    /* main img ////////////////////////////////////////////////////////*/
+    .img-promo {
+        height: 600px;
+    }
+
+    .text-image {
+        margin-left: 100px;
+    }
+}
+
+
+
+@media screen and (max-width:1000px) {
+    
+    /* main img 2 red and roxo ///////////////////////////////////////////// */
+    .img-promo2 {
+        justify-content: center;
+    }
+
+    .cell-red {
+        width: 100%;
+        height: 500px;
+        background-position: center;
+    }
+
+    .headset-roxo {
+        width: 100%;
+        height: 500px;
+        background-position: center;
+    }
+
+    /* Melhor preço /////////////////////////////////////////////////////// */
+    .melhor-preço {
+        background-position: initial;
+    }
+
+    .overlay {
+        width: 400px;
+        /* padding-right: 20px; */
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 15% 100%);
+    }
+
+    .overlay h2 {
+        font-size: 24px;
+    }
+
+    .overlay-texto {
+        margin-right: 60px;
+    }
+
+    .overlay span {
+        font-size: 70px;
+        /* background-color: aqua; */
+        width: 250px;
+    }
+
+    /* so hoje ////////////////////////////////////////////////////////// */
+
+    .overlay-sohoje {
+        width: 400px;
+        padding-left: 20px;
+        clip-path: polygon(0 0, 85% 0, 100% 100%, 0 100%);
+    }
+
+    .overlay-sohoje h2 {
+        font-size: 24px;
+    }
+
+    .overlay-sohoje span {
+        font-size: 70px;
+    }
+
+    /* suporte /////////////////////////////////////////////////////////// */
+   
+}
+
+@media screen and (max-width:950px) {
+
+    /* main img ////////////////////////////////////////////////////////*/
+    .text-image {
+        margin-left: 10px;
+    }
+}
+
+@media screen and (max-width:850px) {
+    
+
+    /* mais positives points ////////////////////////////////////////////////////////////////// */
+    .description {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+    }
+
+    .moto {
+        margin-left: 30px;
+    }
+
+    .estrato {
+        margin-left: 30px;
+    }
+
+    /* newsletter ///////////////////////////////////////////////////////// */
+    .newsletter form {
+        width: 470px;
+        /* background-color: aqua; */
+    }
+
+    #email {
+        width: 350px;
+    }
+
+    #submit {
+        width: 115px;
+    }
+
+
+}
+
+@media screen and (max-width:750px) {
+
+    
+    /* main img ////////////////////////////////////////////////////////*/
+    .text-image {
+        width: 300px;
+        margin-bottom: 0px;
+    }
+
+    .img-promo {
+        height: 500px;
+    }
+
+    .text-image h2 {
+        font-size: 50px;
+        top: -12px;
+        font-weight: 600;
+    }
+    /* CATEGORIAS ////////////////////////////////////////////////////////  */
+    .categoria-items {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+        height: 500px;
+        /* background-color: aqua; */
+    }
+    .categoria-item-nome-Head-phones{
+        position: absolute;
+        z-index: -1;
+    }
+    .categora-item-img-Head-phones{
+        position: absolute;
+        z-index: -1;
+    }
+    #categora-item-Head-phones {
+        position: absolute;
+        z-index: -1;
+    }
+
+    /* Melhor preço /////////////////////////////////////////////////////// */
+    .overlay {
+        width: 300px;
+    }
+
+    .overlay-texto {
+        margin-right: 100px;
+    }
+
+    /* so hoje ////////////////////////////////////////////////////////// */
+    .overlay-sohoje {
+        width: 300px;
+        padding-left: 5px;
+        clip-path: polygon(0 0, 90% 0, 100% 100%, 0 100%);
+    }
+
+    .overlay-sohoje h2 {
+        font-size: 21px;
+    }
+
+    
+    
+
+}
+
+@media screen and (max-width:600px) {
+
+
+
+
+    /* CATEGORIAS ////////////////////////////////////////////////////////  */
+    .categoria{
+        height: 900px;
+    }
+    .categoria-items {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(4, 1fr);
+        height: 700px;
+        /* background-color: aqua; */
+    }
+    .categoria-item-nome-Alto-falantes{
+        position: absolute;
+        z-index: -1;
+    }
+    .categora-item-img-Alto-falantes{
+        position: absolute;
+        z-index: -1;
+    }
+
+    /* Melhor preço /////////////////////////////////////////////////////// */
+    .melhor-preço {
+        background-position: initial;
+    }
+
+    /* Melhor preço /////////////////////////////////////////////////////// */
+    .melhor-preço {
+        background: transparent;
+        justify-content: flex-start;
+        flex-direction: column;
+        background-color: white;
+        height: 520px;
+
+
+    }
+
+    .overlay-economize-bg {
+        height: 200px;
+        width: 100%;
+        position: relative;
+        z-index: 1;
+        background-image: url('/img/laptop-bg.webp');
+        background-repeat: no-repeat;
+        background-size: var(--bg-size);
+        background-position: center;
+        clip-path: polygon(0 0, 100% 0%, 100% 80%, 0% 100%);
+    }
+
+    .overlay {
+        clip-path: none;
+        height: 300px;
+        width: 100%;
+        border-top: 1px solid #d6d5d5;
+    }
+
+    .overlay h2 {
+        width: 250px;
+        line-height: 25px
+    }
+
+    .overlay-texto {
+        margin-right: 0px;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    .overlay span {
+        width: 250px;
+    }
+
+    .overlay p {
+        width: 250px;
+        margin-top: -10px;
+    }
+
+    .overlay button {
+        margin-right: 60px;
+    }
+
+    /* so hoje ////////////////////////////////////////////////////////// */
+    .so-hoje {
+        background: transparent;
+        background-color: white;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+
+    }
+
+    .overlay-sohoje {
+        width: 100%;
+        height: 280px;
+        border-bottom: 1px solid #d6d5d5;
+    }
+
+    .overlay-so-texto {
+        margin-right: 0px;
+        justify-content: space-between;
+        height: 100%;
+        margin-left: 25%;
+    }
+
+    .overlay-sohoje h2 {
+        line-height: 0px;
+    }
+
+    .so-hoje-bg {
+        position: relative;
+        z-index: 0;
+        background-color: aqua;
+        width: 100%;
+        height: 270px;
+        background-image: url('/img/drone-bg.webp');
+        background-repeat: no-repeat;
+        background-position: center;
+        clip-path: polygon(0 20%, 100% 0%, 100% 100%, 0% 100%);
+        margin-top: -1px;
+    }
+
+    
+}
