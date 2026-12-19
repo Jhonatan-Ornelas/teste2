@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/topo.css">
+    <link rel="stylesheet" href="/css/media.css">
+
+    <link rel="stylesheet" href="/css/header-media.css">
+    <script defer src="/javaScript/data.js"></script>
+    <script defer src="/javaScript/index.js"></script>
+    <script defer src="/javaScript/header.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700;1,800&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet">
+    <title>Tech Shield</title>
+</head>
+
+<body>
+    <header>
+        <div class="nav">
+            <div class="row-top">
+                <a class="logo" href="/html/index.html">TechShield</a>
+                <div class="search">
+                    <div>
+                        <input id="search" type="text" placeholder="search"></input>
+                        <button id="btn-click" title="icon" onclick="toggleBack()"></button>
+                    </div>
+                    <div id="results"></div>
+                </div>
+                <div class="perfil">
+                    <div class="login-user">
+                        <div class="icon-user"></div>
+                        <a class="login" href="/html/login.html">Login</a>
+                    </div>
+                    <a class="sing" href="/html/sing-in.html">sing up</a>
+                    <div class="carrinho">
+                        <img id="shopping-cart" src="/img/shopping-cart-1.png" alt="shopping-cart-icon"
+                            onmouseover="changeImage()" onmouseout="resetImage()" onclick="abrirCarrinho()">
+                        <span class="carrinho-quantidade"></span>
+                    </div>
+                    <aside id="abaCarrinho" class="aba-carrinho">
+                        <div class="aba-carrinho-title">
+                            <h2>Shopping Cart</h2>
+                            <span class="carrinho-quantidade-tab">0</span>
+                        </div>
+                        <ul class="list-card">
+                            <!-- <li class="product-card">
+                                <img src="/img/promocoes/Light-Phantom-JP-5g-256-GB.jpg" alt="">
+                                <div class="product-card-info">
+                                    <h4 class="product-card-name">Samsung Galaxy M11 64GB</h4>
+                                    <span class="product-card-price">$ 799</span>
+                                    <div class="product-card-quantidade">
+                                        <button>-</button>
+                                        <span>0</span>
+                                        <button>+</button>
+                                    </div>
+                                </div>
+                            </li> -->
+                            <!-- <li class="product-card">
+                                <img src="/img/promocoes/Light-Phantom-JP-5g-256-GB.jpg" alt="">
+                                <div class="product-card-info">
+                                    <h4 class="product-card-name">Samsung Galaxy M11 64GB</h4>
+                                    <span class="product-card-price">$ 799</span>
+                                    <div class="product-card-quantidade">
+                                        <button>-</button>
+                                        <span>0</span>
+                                        <button>+</button>
+                                    </div>
+                                </div>
+                            </li> -->
+                            <!-- <li class="product-card">
+                                <img src="/img/promocoes/Light-Phantom-JP-5g-256-GB.jpg" alt="">
+                                <div class="product-card-info">
+                                    <h4 class="product-card-name">Samsung Galaxy M11 64GB</h4>
+                                    <span class="product-card-price">$ 799</span>
+                                    <div class="product-card-quantidade">
+                                        <button>-</button>
+                                        <span>0</span>
+                                        <button>+</button>
+                                    </div>
+                                </div>
+                            </li> -->
+                            <!-- <li class="product-card">
+                                <img src="/img/promocoes/Light-Phantom-JP-5g-256-GB.jpg" alt="">
+                                <div class="product-card-info">
+                                    <h4 class="product-card-name">Samsung Galaxy M11 64GB</h4>
+                                    <span class="product-card-price">$ 799</span>
+                                    <div class="product-card-quantidade">
+                                        <button>-</button>
+                                        <span>0</span>
+                                        <button>+</button>
+                                    </div>
+                                </div>
+                            </li> -->
+                        </ul>
+                        <div class="check-out">
+                            <button type="button" title="back" class="close-shopping"><img src="/img/left-arrow.png"
+                                    alt="" onclick="fecharCarrinho()"></button>
+                            <h3>Total Price</h3>
+                            <p class="price price-color">0</p>
+                            <button class="shopping-register">register</button>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+            <div class="row">
+                <p class="opitions" id="all" >Loja</p>
+                <p  class="opitions" id="Computadores">Computers</p>
+                <p class="opitions" id="tablets">Tablets</p>
+                <p class="opitions" id="Drones-e-cameras">Drones and cameras</p>
+                <p class="opitions" id="Headphones">Headphones</p>
+                <p  class="opitions" id="Alto-falantes">Speakers</p>
+                <p  class="opitions" id="Mobile">Mobile</p>
+                <p class="opitions" id="TV-e-home-theater">TV and home theater</p>
+                <p  class="opitions" id="Tecnologia-vestivel">Wearable
+                    technology</p>
+                <p  class="opitions" id="Mobile">Cell phones</p>
+                <p  class="opitions" id="deals">Promotions</p>
+            </div>
+        </div>
+    </header>
+    <div id="fundoEscuro" class="fundo-escuro" onclick="fecharCarrinho()"></div>
+    <main>
+
+        <div class="img-promo">
+            <div class="text-image">
+                <h3>
+                    Best prices
+                </h3>
+                <h2>
+                    Amazing deals on all your favorite products
+                </h2>
+                <p>Shop more for less on selected brands</p>
+                <a href="/html/loja.html"><button>Buy now</button></a>
+            </div>
+        </div>
+        <div class="img-promo2">
+            <div class="cell-red">
+                <h3>Christmas deals</h3>
+                <span>Up to</span><span>30% off</span>
+                <p>On selected smartphone brands</p>
+                <a href="/html/mobile.html"><button>Buy now</button></a>
+            </div>
+            <div class="headset-roxo">
+                <h3>New Arrival</h3>
+                <span>Take your sound wherever you go</span>
+                <p>The best headphones</p>
+                <a href="/html/audio.html"><button>Buy now</button></a>
+                </div-headset-roxo>
+            </div>
+        </div>
+        <div class="beneficios">
+            <div class="description">
+                <div class="moto">
+                    <div class="img-moto"></div>
+                    <p>Pickup available</p>
+                </div>
+                <div class="box">
+                    <div class="img-box"></div>
+                    <p>Free shipping on orders over R$ 250</p>
+                </div>
+                <div class="estrato">
+                    <div class="img-estrato"></div>
+                    <p>Low price guarantee</p>
+                </div>
+                <div class="quickly">
+                    <div class="img-quickly"></div>
+                    <p>Available for you 24/7</p>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+
+            <h2>Best Sellers</h2>
+            <div class="itens">
+                <button class="btn-lateral" id="btn-left">&#8249;</button>
+
+                <div class="item" data-product-id="58" data-price="4499">
+                    <button class="item-shopping-cart" onclick="addToCard(58)"><img src="/img/shopping-cart-6.png"
+                            alt=""></button>
+                    <a href="/html/pagina-do-produto.html">
+
+                        <p class="promoçao">SALE</p>
+                        <div class="item-img">
+                            <img class="item-img-promo"
+                                src="/img/promocoes/Fitboot-Inspire-tracker-de-frequência-cardiaca.jpg" alt="">
+                        </div>
+                        <div class="description-item">
+                            <p class="item-decricao">Fitboot Inspire, heart rate tracker</p>
+                            <p class="item-price"><span>R$600,00</span>R$585,00</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="item" data-product-id="3" data-price="84999">
+                    <button class="item-shopping-cart" onclick="addToCard(3)"><img src="/img/shopping-cart-6.png"
+                            alt=""></button>
+                    <a href="/html/pagina-do-produto.html">
+
+                        <p class="promoçao">SALE</p>
+                        <div class="item-img">
+                            <img class="item-img-promo" src="/img/promocoes/laptop-para-gamers-JP-15-512GB.jpg" alt="">
+                        </div>
+                        <div class="description-item">
+                            <p class="item-decricao">JP 15.6" Gaming Laptop, 512GB</p>
+                            <p class="item-price"><span>R$600,00</span> R$585,00</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="item" data-product-id="21" data-price="57999">
+                    <button class="item-shopping-cart" onclick="addToCard(21)"><img src="/img/shopping-cart-6.png"
+                            alt=""></button>
+                    <a href="/html/pagina-do-produto.html">
+
+                        <div class="item-img">
+                            <img class="item-img-promo"
+                                src="/img/mais-vendidos/Drone-Quadcopter-HKI-Tech-câmera-e-controle.jpg " alt="">
+                        </div>
+                        <div class="description-item">
+                            <p class="item-decricao">HKI Tech Quadcopter Drone, with Camera and Control</p>
+                            <p class="item-price">R$585,00</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="item" data-product-id="43" data-price="39999">
+                    <button class="item-shopping-cart" onclick="addToCard(43)"><img src="/img/shopping-cart-6.png"
+                            alt=""></button>
+                    <a href="/html/pagina-do-produto.html">
+
+                        <p class="promoçao">SALE</p>
+                        <div class="item-img">
+                            <img class="item-img-promo"
+                                src="/img/promocoes/Smartphone-Z-Pixel-Max-128-GB-desbloqueado.jpg" alt="">
+                        </div>
+                        <div class="description-item">
+                            <p class="item-decricao">Z Pixel Max 128GB Smartphone, Unlocked</p>
+                            <p class="item-price"><span>R$600,00</span> R$585,00</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="item" data-product-id="28" data-price="19999">
+                    <button class="item-shopping-cart" onclick="addToCard(28)"><img src="/img/shopping-cart-6.png"
+                            alt=""></button>
+                    <a href="/html/pagina-do-produto.html">
+
+                        <p class="promoçao">SALE</p>
+                        <div class="item-img">
+                            <img class="item-img-promo"
+                                src="/img/promocoes/Headphone-wireless-cancelamento-de-ruido.jpg" alt="">
+                        </div>
+                        <div class="description-item">
+                            <p class="item-decricao">Wireless In-ear Headphones, Noise Cancelling</p>
+                            <p class="item-price"><span>R$600,00</span> R$585,00</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="item" data-product-id="59" data-price="34999">
+                    <button class="item-shopping-cart" onclick="addToCard(59)"><img src="/img/shopping-cart-6.png"
+                            alt=""></button>
+                    <a href="/html/pagina-do-produto.html">
+
+                        <div class="item-img">
+                            <img class="item-img-promo"
+                                src="/img/tecnologia-vestivel/Óculos-VR-Safay-GEN-2-256GB-controladores-de-toque.jpg"
+                                alt="">
+                        </div>
+                        <div class="description-item">
+                            <p class="item-decricao">Safay GEN 2 VR Glasses, 256 GB, Touch Controllers</p>
+                            <p class="item-price">R$585,00</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="item" data-product-id="8" data-price="14999">
+                    <button class="item-shopping-cart" onclick="addToCard(8)"><img src="/img/shopping-cart-6.png"
+                            alt=""></button>
+                    <a href="/html/pagina-do-produto.html">
+
+                        <p class="promoçao">SALE</p>
+                        <div class="item-img">
+                            <img class="item-img-promo" src="/img/promocoes/HV-29-IPS-LED-FHD-FreeSync-Monitor-JP.jpg"
+                                alt="">
+                        </div>
+                        <div class="description-item">
+                            <p class="item-decricao">HV- 29" IPS LED FHD FreeSync JP Monitor</p>
+                            <p class="item-price"><span>R$600,00</span>R$585,00</p>
+                        </div>
+                    </a>
+                </div>
+
+                <button class="btn-lateral" id="btn-right">&#8250;</button>
+            </div>
+
+            <a href="/html/mais-vendidos.html"><button class="btn-ver-tudo">See All</button></a>
+
+        </div>
+        <!-- <div class="wrapper">
+            <button id="btn-left">&#8249;</button>
+            <div class="carousel">
+                <img src="/img/laptop-r-2.webp" alt="">
+                <div class="item-2">
+                    <p class="promoçao-2">PROMOÇÃO</p>
+                    <div class="item-img-2">
+                        <img class="item-img-promo-2" src="/img/relogio-2.webp" alt="">
+                    </div>
+                    <div class="description-item-2">
+                        <p class="item-decricao-2">Fitboot Inspire, tracker de frequência cardíaca</p>
+                        <p class="item-price-2"><span>R$600,00</span>R$585,00</p>
+                    </div>
+                </div>
+            </div>
+            <button id="btn-right" >&#8250;</button>
+        </div> -->
+        <div class="categoria">
+            <h2>Shop by Category</h2>
+            <div class="categoria-items">
+
+                <div class="categoria-item">
+                    <a href="/html/computadores.html">
+                        <div class="categora-item-img">
+                            <div id="categora-item-Computadores"></div>
+                        </div>
+                    </a>
+                    <p class="categoria-item-nome">Computers</p>
+                </div>
+
+
+
+                <div class="categoria-item">
+                    <a href="/html/mobile.html">
+                        <div class="categora-item-img">
+                            <div id="categora-item-Mobile">
+
+                            </div>
+                        </div>
+                    </a>
+                    <p class="categoria-item-nome">Mobile</p>
+                </div>
+
+
+                <div class="categoria-item">
+                    <a href="/html/drones-e-cameras.html">
+                        <div class="categora-item-img">
+                            <div id="categora-item-drones"></div>
+                        </div>
+                    </a>
+                    <p class="categoria-item-nome">Drones and Cameras</p>
+                </div>
+
+
+                <div class="categoria-item">
+                    <a href="/html/promocoes.html">
+                        <div class="categora-item-img" id="Promoções">
+                            <div id="categora-item-Promoções"></div>
+                        </div>
+                    </a>
+                    <p class="categoria-item-nome">Deals</p>
+                </div>
+
+
+                <div class="categoria-item">
+                    <a href="/html/tablets.html">
+                        <div class="categora-item-img">
+                            <div id="categora-item-Tablets"></div>
+                        </div>
+                    </a>
+                    <p class="categoria-item-nome">Tablets</p>
+                </div>
+
+
+                <div class="categoria-item">
+                    <a href="/html/mais-vendidos.html">
+                        <div class="categora-item-img" id="Mais-Vendidos">
+                            <div id="categora-item-Mais-Vendidos"></div>
+                        </div>
+                    </a>
+                    <p class="categoria-item-nome">Best Sellers</p>
+                </div>
+
+
+                <div class="categoria-item">
+                    <a href="/html/tv-e-home-theater.html">
+                        <div class="categora-item-img">
+                            <div id="categora-item-TV"></div>
+                        </div>
+                    </a>
+                    <p class="categoria-item-nome">TV and Home Theater</p>
+                </div>
+
+
+                <div class="categoria-item">
+                    <a href="/html/tecnologia-vestivel.html">
+                        <div class="categora-item-img">
+                            <div id="categora-item-Tecnologia-vestivel"></div>
+                        </div>
+                    </a>
+                    <p class="categoria-item-nome">Wearable technology</p>
+                </div>
+
+
+                <div class="categoria-item">
+                    <a href="/html/alto-falantes.html">
+                        <div class="categora-item-img-Alto-falantes">
+                            <div id="categora-item-Alto-falantes"></div>
+                        </div>
+                    </a>
+                    <p class="categoria-item-nome-Alto-falantes">Speakers</p>
+                </div>
+
+
+                <div class="categoria-item">
+                    <a href="/html/audio.html">
+                        <div class="categora-item-img-Head-phones">
+                            <div id="categora-item-Head-phones"></div>
+                        </div>
+                    </a>
+                    <p class="categoria-item-nome-Head-phones">Head-phones</p>
+                </div>
+
+            </div>
+        </div>
+        <div class="melhor-preço">
+            <div class="overlay-economize-bg"></div>
+            <div class="overlay">
+                <div class="overlay-texto">
+                    <h2>Save up to</h2>
+                    <span>$ 150</span>
+                    <h2>On selected laptops and tablets</h2>
+                    <p>Terms and conditions apply</p>
+                    <a href="/html/computadores.html"><button>Purchase</button></a>
+                </div>
+            </div>
+
+        </div>
+        <div class="container">
+            <h2>sales</h2>
+            <div class="itens-2">
+                <button class="btn-lateral-2" id="btn-left-2">&#8249;</button>
+                <div class="item-2" data-product-id="57" data-price="15995">
+                    <button class="item-shopping-cart" onclick="addToCard(57)"><img src="/img/shopping-cart-6.png"
+                            alt=""></button>
+                    <a href="/html/pagina-do-produto.html">
+
+                        <p class="promoçao">sales</p>
+                        <div class="item-img">
+                            <img class="item-img-promo" src="/img/promocoes/Smartwatch-Space-Moon-com-carregador.jpg"
+                                alt="">
+                        </div>
+                        <div class="description-item">
+                            <p class="item-decricao">Smartwatch Space Moon with charger</p>
+                            <p class="item-price"><span>R$600,00</span> R$585,00</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="item" data-product-id="44" data-price="55999"><button class="item-shopping-cart"
+                        onclick="addToCard(44)"><img src="/img/shopping-cart-6.png" alt=""></button>
+                    <a href="/html/pagina-do-produto.html">
+
+                        <p class="promoçao">sales</p>
+                        <div class="item-img">
+                            <img class="item-img-promo" src="/img/promocoes/OVE-Light-Space-5G-128-GB.jpg" alt="">
+                        </div>
+                        <div class="description-item">
+                            <p class="item-decricao">OVE Light Space 5G, 128 GB</p>
+                            <p class="item-price"><span>R$600,00</span> R$585,00</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="item" data-product-id="2" data-price="89999">
+                    <button class="item-shopping-cart" onclick="addToCard(2)"><img src="/img/shopping-cart-6.png"
+                            alt=""></button>
+                    <a href="/html/pagina-do-produto.html">
+
+                        <p class="promoçao">sales</p>
+                        <div class="item-img">
+                            <img class="item-img-promo"
+                                src="/img/promocoes/Laptop-Pilates-16touch-screen-24GB-memoria.jpg" alt="">
+                        </div>
+                        <div class="description-item">
+                            <p class="item-decricao">
+                                Pilates 16" laptop, touch screen, 24 GB
+                            </p>
+                            <p class="item-price"><span>R$600,00</span> R$585,00</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="item" data-product-id="40" data-price="9999">
+                    <button class="item-shopping-cart" onclick="addToCard(40)"><img src="/img/shopping-cart-6.png"
+                            alt=""></button>
+                    <a href="/html/pagina-do-produto.html">
+
+                        <p class="promoçao">sales</p>
+                        <div class="item-img">
+                            <img class="item-img-promo"" src=" /img/promocoes/Alto-falante-portátil-Turn5-Bluetooth.jpg"
+                                alt="">
+                        </div>
+                        <div class="description-item">
+                            <p class="item-decricao">Turn5 portable speaker, Bluetooth</p>
+                            <p class="item-price"><span>R$600,00</span> R$585,00</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="item" data-product-id="64" data-price="89999">
+                    <button class="item-shopping-cart" onclick="addToCard(64)"><img src="/img/shopping-cart-6.png"
+                            alt=""></button>
+                    <a href="/html/pagina-do-produto.html">
+
+                        <p class="promoçao">sales</p>
+                        <div class="item-img">
+                            <img class="item-img-promo"
+                                src="/img/promocoes/Headset-de-Realidade-Virtual-Journey-Glass-Xd.jpg" alt="">
+                        </div>
+                        <div class="description-item">
+                            <p class="item-decricao">Journey Glass XD Virtual Reality Headset</p>
+                            <p class="item-price"><span>R$600,00</span> R$585,00</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="item" data-product-id="18" data-price="32999">
+                    <button class="item-shopping-cart" onclick="addToCard(18)"><img src="/img/shopping-cart-6.png"
+                            alt=""></button>
+                    <a href="/html/pagina-do-produto.html">
+
+                        <p class="promoçao">sales</p>
+                        <div class="item-img">
+                            <img class="item-img-promo"
+                                src="/img/promocoes/Câmera-de-Segurança-de-Rede-Interna-H1C-wireless-1080p.jpg" alt="">
+                        </div>
+                        <div class="description-item">
+                            <p class="item-decricao">
+                                H1C wireless indoor network security camera, 1080p</p>
+                            <p class="item-price"><span>R$600,00</span> R$585,00</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="item" data-product-id="58" data-price="4499">
+                    <button class="item-shopping-cart" onclick="addToCard(58)"><img src="/img/shopping-cart-6.png"
+                            alt=""></button>
+                    <a href="/html/pagina-do-produto.html">
+
+                        <p class="promoçao">sales</p>
+                        <div class="item-img">
+                            <img class="item-img-promo"
+                                src="/img/promocoes/Fitboot-Inspire-tracker-de-frequência-cardiaca.jpg" alt="">
+                        </div>
+                        <div class="description-item">
+                            <p class="item-decricao">Fitboot Inspire, heart rate tracker</p>
+                            <p class="item-price"><span>R$600,00</span>R$585,00</p>
+                        </div>
+                    </a>
+                </div>
+                <button class="btn-lateral-2" id="btn-right-2">&#8250;</button>
+            </div>
+            <a href="/html/promocoes.html"><button class="btn-ver-tudo">See all</button></a>
+
+        </div>
+        <div class="so-hoje">
+            <div class="overlay-sohoje">
+                <div class="overlay-so-texto">
+                    <h3>Only today</h3>
+                    <h2>Best aerial view of the city</h2>
+                    <span>$ 150</span>
+                    <h2>In professional drones</h2>
+                    <p>Limited quantity.</p>
+                    <p> Please check availability on the product page.</p>
+                    <a href="/html/drones-e-cameras.html"><button>Buy now</button></a>
+                </div>
+
+            </div>
+            <div class="so-hoje-bg"></div>
+        </div>
+        <div class="newsletter">
+            <h2>Newsletter</h2>
+            <p>Subscribe to receive updates and special offers</p>
+            <!-- colocar depois action="/submit" method="post"  -->
+            <form action="https://api.staticforms.xyz/submit" method="post">
+                <label for="email">E-mail * </label>
+                <input id="email" type="email" name="email" placeholder="Please enter your email here." required>
+                <input id="submit" type="submit" value="Assinar">
+                <input type="hidden" name="accessKey" value="84018234-538e-48ee-bcac-9329769982eb">
+                <input type="hidden" name="redirectTo" value="http://127.0.0.1:5501/html/newsletter-successful.html">
+            </form>
+        </div>
+    </main>
+    <footer>
+        <div class="suport">
+            <div class="overlay-suport">
+                <div class="overlay-suport-texto">
+                    <h2>Have questions? Contact our Help Center</h2>
+                    <p>I'm a paragraph. Click here to add and edit your text. Share your story.</p>
+                    <a href="/html/central-de-ajuda.html"><button>Support Center</button></a>
+                </div>
+            </div>
+            <div class="overlay-suport-bg"></div>
+        </div>
+        <div class="sobre-nos">
+            <div class="coluna" id="coluna-1">
+                <h2>Address</h2>
+                <p>230 Calle Federico Costa
+                    Hato Rey
+                </p>
+                <p>San Juan, PR 00918</p>
+                <p>info@TechShield.com</p>
+                <p>Phone: (11) 3456-7890</p>
+            </div>
+            <div class="coluna" id="coluna-2">
+                <h2>Store</h2>
+                <a href="/html/loja.html">
+                    <p>Products</p>
+                </a>
+                <a href="/html/computadores.html">
+                    <p>Computers</p>
+                </a>
+                <a href="/html/tablets.html">
+                    <p>tablets</p>
+                </a>
+                <a href="/html/drones-e-cameras.html">
+                    <p>Drones and cameras</p>
+                </a>
+                <a href="/html/audio.html">
+                    <p>Headphones</p>
+                </a>
+                <a href="/html/mobile.html">
+                    <p>Mobile</p>
+                </a>
+                <a href="/html/tv-e-home-theater.html">
+                    <p>TV and home theater</p>
+                </a>
+                <a href="/html/tecnologia-vestivel.html">
+                    <p>Wearable technology</p>
+                </a>
+                <a href="/html/promocoes.html">
+                    <p>Sale</p>
+                </a>
+            </div>
+            <div class="coluna" id="coluna-3">
+                <h2>Support</h2>
+                <p><a href="/html/contato.html">Contact</a></p>
+                <p><a href="/html/central-de-ajuda.html">Support Center</a></p>
+                <p><a href="/html/sobre.html#store-title">About us</a> </p>
+                <p><a href="/html/sobre.html#section-form"> Careers</a></p>
+            </div>
+            <div class="coluna" id="coluna-4">
+                <h2>Política</h2>
+                <p><a href="/html/central-de-ajuda.html#entrega-devolucoes">Delivery and returns</a></p>
+                <p><a href="/html/central-de-ajuda.html#terms">Terms and conditions</a></p>
+                <p><a href="/html/central-de-ajuda.html#how-to-buy">Payment methods </a></p>
+                <p><a href="/html/central-de-ajuda.html#seguranca">Security</a></p>
+                <p><a href="/html/central-de-ajuda.html#faq-title">FAQ</a></p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

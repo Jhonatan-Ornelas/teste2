@@ -1,0 +1,13 @@
+# Plain static site (HTML/CSS/JS, no framework, no package manager).
+# There is nothing to build: Netlify publishes the files as they are.
+# Pages live in /html and reference /css, /javaScript and /img from the root,
+# so the repository root is the publish directory.
+[build]
+  publish = "."
+  command = ""
+
+# The home page is html/index.html, not a root index.html.
+[[redirects]]
+  from = "/"
+  to = "/html/index.html"
+  status = 302
